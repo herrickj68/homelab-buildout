@@ -1,0 +1,45 @@
+# Home server — ThinkCentre M75s Gen 2 (planned)
+
+A small office PC is the candidate host for the house's always-on services, sitting on **VLAN 20 (SERVERS)** in the [switch plan](../network/cisco-3750g/).
+
+**Status:** **planned / candidate**. This repo does not confirm that a unit has been purchased, imaged, or racked. Specs below are only what was written down for this build. Missing details (RAM, installed storage, exact sku) are left blank on purpose.
+
+## Candidate hardware
+
+| Item | Notes |
+| --- | --- |
+| Platform | Lenovo ThinkCentre M75s Gen 2 |
+| CPU | AMD Ryzen 5 PRO 5650G (integrated graphics) |
+| Role in the network | Server on VLAN 20; one discussion also floated **OPNsense** on this box as the VLAN-aware router/firewall that would trunk to the 3750G. That design is not built. |
+
+### Known limits
+
+These limits were the reason this chassis was flagged as a candidate, not a perfect lab server:
+
+- **Small drive / limited bays** — typically 1–2 drive bays, so storage expansion is tight
+- **Proprietary PSU** — replacement and upgrades are not a standard ATX swap
+- **Low-profile expansion slot** — full-height cards will not fit without a riser or a different case
+
+Do not assume a spare GPU or a stack of HDDs will drop into this chassis.
+
+## Planned software roles
+
+None of these are confirmed running:
+
+| Service | Intent | Status |
+| --- | --- | --- |
+| [Proxmox VE](https://www.proxmox.com/) | Hypervisor for the services below | Planned |
+| [OPNsense](https://opnsense.org/) | Optional router/firewall for the 802.1Q trunk to the 3750G | Planned / maybe |
+| [Home Assistant](https://www.home-assistant.io/) | Home automation | Planned |
+| [Nextcloud](https://nextcloud.com/) | File sync and private cloud | Planned |
+| [Jellyfin](https://jellyfin.org/) | Local media | Planned |
+
+The [Pi 5](../pi-offline-box/) stays the offline library and small-model AI box. This machine would be the general-purpose server, not a replacement for Internet in a Box.
+
+## Open questions
+
+- Buy this chassis, or a different small PC with more conventional storage and power?
+- Run OPNsense here, or keep routing on a separate appliance?
+- Where does a backup disk live, given the bay limit?
+
+Until those are decided, treat this page as a placeholder so the rest of the network plan has a named server endpoint.

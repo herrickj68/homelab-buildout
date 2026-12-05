@@ -1,0 +1,16 @@
+# Example systemd drop-in for Ollama on the Pi 5.
+# Planned only — this has not been applied or tested on this host.
+#
+# Install:
+#   sudo systemctl edit ollama
+# Paste the [Service] block, save, then:
+#   sudo systemctl daemon-reload
+#   sudo systemctl restart ollama
+#
+# This binds Ollama to all interfaces on port 11434.
+# Use only on a private LAN. Do not port-forward this port.
+# If you later give the Pi a stable address on VLAN 20, you can
+# tighten this to that address instead of 0.0.0.0.
+
+[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
