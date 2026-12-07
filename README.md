@@ -66,6 +66,7 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 - [meshtastic/](meshtastic/) — Off-grid LoRa mesh plan (SenseCAP T1000-E, RAK kits, US 915 MHz)
 - [network/cisco-3750g/](network/cisco-3750g/) — Starter switch config, VLAN plan, and how to load it
 - [home-server/](home-server/) — Planned ThinkCentre M75s Gen 2 roles and hardware limits
+  - [home-server/m75s-plan.md](home-server/m75s-plan.md) — Planning notes adapted from NetBird's first-home-server guide: OS choice, phased services, remote access, first-boot checklist
 - [cyberdeck/](cyberdeck/) — Planned rugged-case deck around the same Pi 5
 
 ## Rules for this repo

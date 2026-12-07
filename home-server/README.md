@@ -2,6 +2,8 @@
 
 A small office PC is the candidate host for the house's always-on services, sitting on **VLAN 20 (SERVERS)** in the [switch plan](../network/cisco-3750g/).
 
+**Planning notes:** [m75s-plan.md](m75s-plan.md) adapts NetBird's "Stop Overthinking Your First Home Server" guide to this chassis: hardware, OS choice, phased services, remote access, and a first-boot checklist.
+
 **Status:** **planned / candidate**. This repo does not confirm that a unit has been purchased, imaged, or racked. Specs below are only what was written down for this build. Missing details (RAM, installed storage, exact sku) are left blank on purpose.
 
 ## Candidate hardware
@@ -16,7 +18,7 @@ A small office PC is the candidate host for the house's always-on services, sitt
 
 These limits were the reason this chassis was flagged as a candidate, not a perfect lab server:
 
-- **Small drive / limited bays** — typically 1–2 drive bays, so storage expansion is tight
+- **Limited drive bays** — Lenovo's PSREF lists up to three internal drives: one M.2 NVMe SSD slot plus one 3.5" and one 2.5" SATA bay. That is enough for a boot SSD and a two-drive mirror, but not a large drive array. See [m75s-plan.md](m75s-plan.md).
 - **Proprietary PSU** — replacement and upgrades are not a standard ATX swap
 - **Low-profile expansion slot** — full-height cards will not fit without a riser or a different case
 
