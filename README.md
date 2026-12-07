@@ -1,10 +1,10 @@
 # Homelab buildout
 
-Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, and a planned portable cyberdeck.
+Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, and a planned portable cyberdeck.
 
 This repository is a public record of what has actually been set up, plus the plans still waiting on hardware. **Nothing in these files is a live config dump.** Passwords, Wi-Fi names, public IPs, and home addresses are left out on purpose. Where a value has to be filled in, the placeholder is `CHANGE_ME`.
 
-Status dates below are in America/New_York. Last reviewed: 5 December 2026.
+Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 
 ## Status at a glance
 
@@ -18,6 +18,7 @@ Status dates below are in America/New_York. Last reviewed: 5 December 2026.
 | ThinkCentre M75s Gen 2 home server | **Planned / candidate** | Not confirmed purchased or installed. |
 | Meshtastic mesh | **Planned** | A T1000-E purchase was decided on 29 November 2026; receipt and setup are not confirmed. |
 | Portable cyberdeck | **Planned** | Case, screen, battery, GPS, and SDR have not been purchased (plan dated 19 November 2026). |
+| Self-hosted media (Jellyfin + Immich) | **Planned** | Adapted from Tucker's August 2026 Pi 5 guide. Needs a dedicated data disk. Not installed. RAM will be tight next to Ollama and IIAB. |
 
 ## Hardware
 
@@ -36,6 +37,7 @@ Status dates below are in America/New_York. Last reviewed: 5 December 2026.
 - Lenovo ThinkCentre M75s Gen 2 (Ryzen 5 PRO 5650G) as a Proxmox host
 - Seeed SenseCAP T1000-E and/or a RAK WisBlock Meshtastic starter kit, US 915 MHz
 - Cyberdeck parts (hard case, 10.1 inch screen, LiFePO4 pack, RTL-SDR, USB GPS) — see [cyberdeck/](cyberdeck/)
+- A dedicated USB SSD or HDD for Jellyfin and Immich libraries (the source video used a 1TB Samsung T7 as an example). Not purchased. Do not use the boot NVMe for this.
 - A VLAN-aware router or firewall (OPNsense on the M75s is one option discussed; not built)
 
 ## Network diagram
@@ -48,7 +50,7 @@ flowchart TB
   RTR -->|"802.1Q trunk Gi1/0/1<br/>allowed VLANs 10,20,30,40"| SW["Cisco Catalyst 3750G<br/>candidate — not confirmed"]
 
   SW -->|"VLAN 10 MGMT<br/>10.10.10.0/24"| MGMT[Admin laptop]
-  SW -->|"VLAN 20 SERVERS<br/>10.10.20.0/24"| PI["Raspberry Pi 5<br/>IIAB + Ollama — in use"]
+  SW -->|"VLAN 20 SERVERS<br/>10.10.20.0/24"| PI["Raspberry Pi 5<br/>IIAB + Ollama — in use<br/>Jellyfin + Immich — planned"]
   SW -->|"VLAN 20 SERVERS"| M75["ThinkCentre M75s Gen 2<br/>planned"]
   SW -->|"VLAN 30 HOME<br/>10.10.30.0/24"| HOME["PCs, phones, access point"]
   SW -->|"VLAN 40 IOT<br/>10.10.40.0/24"| IOT["Smart-home devices<br/>Meshtastic gateways — planned"]
@@ -60,6 +62,7 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 
 - [pi-offline-box/](pi-offline-box/) — Pi 5, NVMe boot, Internet in a Box, and the troubleshooting steps that got the SSD working
 - [local-ai/](local-ai/) — Ollama on the Pi 5, models that fit 8GB, and the planned Open WebUI / LAN endpoint
+- [self-hosted-media/](self-hosted-media/) — Planned Jellyfin, Immich, Samba, and Tailscale stack, adapted from Tucker's Pi 5 guide
 - [meshtastic/](meshtastic/) — Off-grid LoRa mesh plan (SenseCAP T1000-E, RAK kits, US 915 MHz)
 - [network/cisco-3750g/](network/cisco-3750g/) — Starter switch config, VLAN plan, and how to load it
 - [home-server/](home-server/) — Planned ThinkCentre M75s Gen 2 roles and hardware limits

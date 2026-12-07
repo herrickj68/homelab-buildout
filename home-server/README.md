@@ -32,9 +32,9 @@ None of these are confirmed running:
 | [OPNsense](https://opnsense.org/) | Optional router/firewall for the 802.1Q trunk to the 3750G | Planned / maybe |
 | [Home Assistant](https://www.home-assistant.io/) | Home automation | Planned |
 | [Nextcloud](https://nextcloud.com/) | File sync and private cloud | Planned |
-| [Jellyfin](https://jellyfin.org/) | Local media | Planned |
+| [Jellyfin](https://jellyfin.org/) | Local media | Planned. A first experiment on the Pi is documented in [self-hosted-media/](../self-hosted-media/); this chassis is the better long-term host if the Pi runs out of RAM or cannot transcode. |
 
-The [Pi 5](../pi-offline-box/) stays the offline library and small-model AI box. This machine would be the general-purpose server, not a replacement for Internet in a Box.
+The [Pi 5](../pi-offline-box/) stays the offline library and small-model AI box. A [self-hosted Jellyfin and Immich stack](../self-hosted-media/) is also planned as a possible first experiment on that Pi, but 8GB is tight next to Ollama and IIAB, and this machine would be the more comfortable place to run media and photos for real. This chassis is the general-purpose server, not a replacement for Internet in a Box.
 
 ## Open questions
 
