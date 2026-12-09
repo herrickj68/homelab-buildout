@@ -14,3 +14,12 @@
 
 [Service]
 Environment="OLLAMA_HOST=0.0.0.0:11434"
+
+# Saving RAM: KV cache settings (planned; not applied or tested here).
+# Quantized K/V cache needs Flash Attention; q8_0 uses about half the
+# memory of the default f16. Optional: q4_0 uses about a quarter, with
+# more quality tradeoff. See README.md "Saving RAM: KV cache settings".
+Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
+# Optional: keep the context modest (Ollama default is 4096 tokens).
+# Environment="OLLAMA_CONTEXT_LENGTH=4096"

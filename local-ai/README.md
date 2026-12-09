@@ -79,6 +79,80 @@ sudo systemctl restart ollama
 
 8GB is tight if a 3B/4B model and a containerized UI are running at once. Treat memory pressure as a real risk and verify it on the machine rather than assuming it will be fine.
 
+## Saving RAM: KV cache settings
+
+**Status (9 December 2026, America/New_York):** **planned**. These settings have not been applied or tested on this Pi or on the M75s.
+
+While a model is loaded, Ollama also keeps a **K/V cache**: the model's working memory of the conversation so far. It grows with the context size (`num_ctx`), so a long context can use a lot of RAM on top of the model weights. Ollama can store that cache at lower precision to shrink it.
+
+### The two settings
+
+From the Ollama FAQ ([Enable Flash Attention](https://docs.ollama.com/faq#how-can-i-enable-flash-attention) and [K/V cache quantization](https://docs.ollama.com/faq#how-can-i-set-the-quantization-type-for-the-k/v-cache)), checked 9 December 2026:
+
+| Variable | Value to use | What it does |
+| --- | --- | --- |
+| `OLLAMA_FLASH_ATTENTION` | `1` | Forces Flash Attention on. Ollama already turns it on automatically when the backend supports it (its CPU backend is supported). `0` disables it. |
+| `OLLAMA_KV_CACHE_TYPE` | `q8_0` | 8-bit K/V cache. Uses **about half** the memory of the default `f16`, with a very small loss in precision that usually isn't noticeable. |
+| `OLLAMA_KV_CACHE_TYPE` | `q4_0` (optional) | 4-bit K/V cache. Uses **about a quarter** of the default memory, with a small-to-medium loss in precision that can be more noticeable at long context sizes. |
+
+Caveats from the same docs and the underlying llama.cpp engine:
+
+- **Quantized cache needs Flash Attention.** A quantized *V* (value) cache only works with Flash Attention. `OLLAMA_KV_CACHE_TYPE` sets both K and V to the same type. If Flash Attention is off or unsupported, the model can fail to load with an error like `quantized V cache requires flash_attn to be enabled`. Setting `OLLAMA_FLASH_ATTENTION=1` alongside the cache type avoids that for supported models.
+- **Model support varies.** Most modern models support Flash Attention, but not every model does (some model families are known to force it off). If a model won't load after the change, remove the KV cache line, restart, and test again.
+- **Global setting.** `OLLAMA_KV_CACHE_TYPE` applies to every model the server runs.
+- **Quality.** Ollama notes that models with a high grouped-query attention (GQA) count, such as Qwen2, can lose more precision from cache quantization. Start with `q8_0`; only try `q4_0` if memory is still tight, and compare answers.
+
+### How to set it (systemd)
+
+Same drop-in used for the LAN listener above. An example that includes these lines is in [`ollama-systemd-override.conf.example`](ollama-systemd-override.conf.example).
+
+```bash
+sudo systemctl edit ollama
+```
+
+Add under `[Service]`:
+
+```ini
+[Service]
+Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
+```
+
+Then reload and restart:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+```
+
+Check that it took effect and watch memory:
+
+```bash
+systemctl show ollama --property=Environment
+journalctl -u ollama --since "5 minutes ago" | grep -i -E "flash|kv|cache"
+ollama ps
+free -h
+```
+
+### Keep the context modest too
+
+The KV cache grows with context length, so the cache type is only half the story.
+
+- Ollama's default context window is **4096 tokens**.
+- Per request: `"options": { "num_ctx": 4096 }` in the API, or `/set parameter num_ctx 4096` in `ollama run`.
+- Server-wide: `Environment="OLLAMA_CONTEXT_LENGTH=4096"` in the same drop-in.
+- Parallel requests multiply the context: Ollama notes that a 2K context with 4 parallel requests becomes an 8K context with extra memory. Keep `OLLAMA_NUM_PARALLEL` at 1 on a small box.
+
+**On the 8 GB Pi**, the RAM is shared with the OS, [Internet in a Box](../pi-offline-box/), and possibly the [planned Jellyfin/Immich stack](../self-hosted-media/). `q8_0` plus a 2K–4K context is the sensible starting point.
+
+**On the [planned M75s](../home-server/)**, there is more headroom (four DIMM slots), but the same settings still leave more RAM for VMs, containers, and photo/media services if a model runs there.
+
+## Considered, not applicable: MiniMax MFlashKV
+
+[MiniMax MFlashKV](https://github.com/MiniMax-AI/MFlashKV) is a low-level library that lets accelerator kernels read and write 4 KiB blocks directly on an NVMe SSD, which can be used to offload KV cache to SSD. Its build requirements list a **Hopper-or-newer NVIDIA GPU** plus a RoCEv2 network card and NVIDIA's DOCA stack (CUDA path, Linux x86-64), or a **Huawei Ascend 950** accelerator (Ascend path). Its SSD-side kernel module also takes exclusive control of the NVMe controller it uses.
+
+The Pi 5 (ARM, no discrete GPU) and the M75s (AMD Ryzen with integrated Radeon graphics) have neither. **Not applicable to this hardware.** The Ollama settings above are the practical way to save KV cache memory here.
+
 ## Commands cheat sheet
 
 ```bash
