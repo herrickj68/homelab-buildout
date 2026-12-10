@@ -1,6 +1,6 @@
 # Homelab buildout
 
-Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, and a planned portable cyberdeck.
+Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, and a planned Android phone server.
 
 This repository is a public record of what has actually been set up, plus the plans still waiting on hardware. **Nothing in these files is a live config dump.** Passwords, Wi-Fi names, public IPs, and home addresses are left out on purpose. Where a value has to be filled in, the placeholder is `CHANGE_ME`.
 
@@ -19,6 +19,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 | Meshtastic mesh | **Planned** | A T1000-E purchase was decided on 29 November 2026; receipt and setup are not confirmed. |
 | Portable cyberdeck | **Planned** | Case, screen, battery, GPS, and SDR have not been purchased (plan dated 19 November 2026). |
 | Self-hosted media (Jellyfin + Immich) | **Planned** | Adapted from Tucker's August 2026 Pi 5 guide. Needs a dedicated data disk. Not installed. RAM will be tight next to Ollama and IIAB. |
+| Galaxy S20 Android phone server (Homedroid) | **Planned** | Old phone reused as a low-power server. Not installed. |
 
 ## Hardware
 
@@ -39,6 +40,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 - Cyberdeck parts (hard case, 10.1 inch screen, LiFePO4 pack, RTL-SDR, USB GPS) — see [cyberdeck/](cyberdeck/)
 - A dedicated USB SSD or HDD for Jellyfin and Immich libraries (the source video used a 1TB Samsung T7 as an example). Not purchased. Do not use the boot NVMe for this.
 - A VLAN-aware router or firewall (OPNsense on the M75s is one option discussed; not built)
+- An old Samsung Galaxy S20 as a Homedroid phone server — see [android-server/](android-server/)
 
 ## Network diagram
 
@@ -68,6 +70,7 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 - [home-server/](home-server/) — Planned ThinkCentre M75s Gen 2 roles and hardware limits
   - [home-server/m75s-plan.md](home-server/m75s-plan.md) — Planning notes adapted from NetBird's first-home-server guide: OS choice, phased services, remote access, first-boot checklist
 - [cyberdeck/](cyberdeck/) — Planned rugged-case deck around the same Pi 5
+- [android-server/](android-server/) — Planned Galaxy S20 phone server with Homedroid, from a frames.explains Instagram reel
 
 ## Rules for this repo
 
