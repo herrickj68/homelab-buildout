@@ -35,6 +35,8 @@ None of these are confirmed running:
 | [Home Assistant](https://www.home-assistant.io/) | Home automation | Planned |
 | [Nextcloud](https://nextcloud.com/) | File sync and private cloud | Planned |
 | [Jellyfin](https://jellyfin.org/) | Local media | Planned. A first experiment on the Pi is documented in [self-hosted-media/](../self-hosted-media/); this chassis is the better long-term host if the Pi runs out of RAM or cannot transcode. |
+| [Pi-hole](https://pi-hole.net/) | DNS ad blocking for the LAN and, through Tailscale, for devices away from home. See [network/pihole/](../network/pihole/) | Planned |
+| [T3 Code](https://t3.codes) | Remote coding-agent UI, reached over Tailscale HTTPS. See [t3-code/](../t3-code/) | Planned |
 
 The [Pi 5](../pi-offline-box/) stays the offline library and small-model AI box. A [self-hosted Jellyfin and Immich stack](../self-hosted-media/) is also planned as a possible first experiment on that Pi, but 8GB is tight next to Ollama and IIAB, and this machine would be the more comfortable place to run media and photos for real. This chassis is the general-purpose server, not a replacement for Internet in a Box.
 

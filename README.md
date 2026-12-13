@@ -1,6 +1,6 @@
 # Homelab buildout
 
-Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, and a planned Android phone server.
+Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, a planned Android phone server, planned Pi-hole ad blocking, and a planned T3 Code remote coding-agent UI.
 
 This repository is a public record of what has actually been set up, plus the plans still waiting on hardware. **Nothing in these files is a live config dump.** Passwords, Wi-Fi names, public IPs, and home addresses are left out on purpose. Where a value has to be filled in, the placeholder is `CHANGE_ME`.
 
@@ -20,6 +20,8 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 | Portable cyberdeck | **Planned** | Case, screen, battery, GPS, and SDR have not been purchased (plan dated 19 November 2026). |
 | Self-hosted media (Jellyfin + Immich) | **Planned** | Adapted from Tucker's August 2026 Pi 5 guide. Needs a dedicated data disk. Not installed. RAM will be tight next to Ollama and IIAB. |
 | Galaxy S20 Android phone server (Homedroid) | **Planned** | Old phone reused as a low-power server. Not installed. |
+| Pi-hole + Tailscale ad blocking | **Planned** | Network-wide DNS ad blocking, extended to phones away from home through Tailscale. Adapted from Enrique Neyra's Short. Not installed. |
+| T3 Code + Tailscale remote coding-agent UI | **Planned** | Headless T3 Code on the M75s, reached over Tailscale HTTPS. CLIProxyAPI is not planned. Not installed. |
 
 ## Hardware
 
@@ -67,10 +69,12 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 - [self-hosted-media/](self-hosted-media/) — Planned Jellyfin, Immich, Samba, and Tailscale stack, adapted from Tucker's Pi 5 guide
 - [meshtastic/](meshtastic/) — Off-grid LoRa mesh plan (SenseCAP T1000-E, RAK kits, US 915 MHz)
 - [network/cisco-3750g/](network/cisco-3750g/) — Starter switch config, VLAN plan, and how to load it
+- [network/pihole/](network/pihole/) — Planned Pi-hole DNS ad blocking for the LAN, plus Tailscale for ad blocking away from home, from Enrique Neyra's Short
 - [home-server/](home-server/) — Planned ThinkCentre M75s Gen 2 roles and hardware limits
   - [home-server/m75s-plan.md](home-server/m75s-plan.md) — Planning notes adapted from NetBird's first-home-server guide: OS choice, phased services, remote access, first-boot checklist
 - [cyberdeck/](cyberdeck/) — Planned rugged-case deck around the same Pi 5
 - [android-server/](android-server/) — Planned Galaxy S20 phone server with Homedroid, from a frames.explains Instagram reel
+- [t3-code/](t3-code/) — Planned headless T3 Code on the M75s, reached over Tailscale from a phone or laptop, with a note on why CLIProxyAPI is skipped
 
 ## Rules for this repo
 
