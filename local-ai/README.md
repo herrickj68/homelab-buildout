@@ -4,7 +4,7 @@ Small [Ollama](https://ollama.com/) models running on the same Raspberry Pi 5 8G
 
 **Status (5 December 2026, America/New_York):** Ollama **0.40.19** is installed. A pull of `llama3.2:3b` was started. This write-up does not confirm that the pull finished, and no tokens-per-second numbers were measured. Open WebUI and LAN exposure are **planned**, not done.
 
-This is not a substitute for a dedicated workstation. An 8GB Pi is a small-model box. A separate local-AI machine has been researched for heavier coding and research models; it is not part of this install.
+This is not a substitute for a dedicated workstation. An 8GB Pi is a small-model box. A separate local-AI machine has been researched for heavier coding and research models; it is not part of this install. A separate build for larger local models paired with a computer-use agent is planned in [ai-agent-box/](../ai-agent-box/); no equipment has been chosen for it.
 
 ## Install (what actually happened)
 

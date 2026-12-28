@@ -1,6 +1,6 @@
 # Homelab buildout
 
-Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, a planned Android phone server, planned Pi-hole ad blocking, and a planned T3 Code remote coding-agent UI.
+Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, a planned Android phone server, planned Pi-hole ad blocking, a planned T3 Code remote coding-agent UI, and a planned separate local AI agent box.
 
 This repository is a public record of what has actually been set up, plus the plans still waiting on hardware. **Nothing in these files is a live config dump.** Passwords, Wi-Fi names, public IPs, and home addresses are left out on purpose. Where a value has to be filled in, the placeholder is `CHANGE_ME`.
 
@@ -22,6 +22,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 | Galaxy S20 Android phone server (Homedroid) | **Planned** | Old phone reused as a low-power server. Not installed. |
 | Pi-hole + Tailscale ad blocking | **Planned** | Network-wide DNS ad blocking, extended to phones away from home through Tailscale. Adapted from Enrique Neyra's Short. Not installed. |
 | T3 Code + Tailscale remote coding-agent UI | **Planned** | Headless T3 Code on the M75s, reached over Tailscale HTTPS. CLIProxyAPI is not planned. Not installed. |
+| Separate local AI agent box (Qwen + NVIDIA NOCA) | **Planned** | Separate future build for local models and a computer-use agent in an isolated VM. No specific equipment selected or purchased. Not installed. |
 
 ## Hardware
 
@@ -43,6 +44,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 - A dedicated USB SSD or HDD for Jellyfin and Immich libraries (the source video used a 1TB Samsung T7 as an example). Not purchased. Do not use the boot NVMe for this.
 - A VLAN-aware router or firewall (OPNsense on the M75s is one option discussed; not built)
 - An old Samsung Galaxy S20 as a Homedroid phone server — see [android-server/](android-server/)
+- A separate local AI agent box (full-height tower, discrete GPU with 12GB+ VRAM, 32GB+ RAM, SSD storage). No specific parts chosen — see [ai-agent-box/](ai-agent-box/)
 
 ## Network diagram
 
@@ -75,6 +77,7 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 - [cyberdeck/](cyberdeck/) — Planned rugged-case deck around the same Pi 5
 - [android-server/](android-server/) — Planned Galaxy S20 phone server with Homedroid, from a frames.explains Instagram reel
 - [t3-code/](t3-code/) — Planned headless T3 Code on the M75s, reached over Tailscale from a phone or laptop, with a note on why CLIProxyAPI is skipped
+- [ai-agent-box/](ai-agent-box/) — Planned separate build for local models (such as Qwen 4 35B through `llama.cpp`) with NVIDIA NOCA in an isolated VM; no specific equipment chosen yet
 
 ## Rules for this repo
 
