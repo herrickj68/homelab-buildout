@@ -1,6 +1,6 @@
 # Local AI agent box — Qwen + NVIDIA NOCA (planned, separate build)
 
-A dedicated local machine for running larger open-source models (such as Qwen 4 35B through [`llama.cpp`](https://github.com/ggml-org/llama.cpp)) together with **NVIDIA NOCA**, an open-source computer-use agent, inside an isolated VM. The agent would handle short, repetitive browser and desktop tasks. This is a **separate future build**, not part of the [Raspberry Pi 5](../pi-offline-box/) or the planned [ThinkCentre M75s Proxmox server](../home-server/).
+A dedicated local machine for running larger open-source models (such as Qwen 4 35B through [`llama.cpp`](https://github.com/ggml-org/llama.cpp)) together with **NVIDIA NOCA**, an open-source computer-use agent, inside an isolated VM. The agent would handle short, repetitive browser and desktop tasks. This is a **separate future build**, not part of the [Raspberry Pi 5](../pi-offline-box/) or the [ThinkCentre M75s Proxmox server](../home-server/) (running).
 
 **Status (28 December 2026, America/New_York):** **planned (separate future build — no specific equipment selected or purchased yet).** Nothing in this section has been bought, installed, or tested. This page is a plan, not a completed build.
 
@@ -22,7 +22,7 @@ Use the upstream projects for current commands, model files, and requirements; t
 
 ## Why it is a separate build
 
-- **The M75s cannot fit the GPU.** The planned ThinkCentre M75s Gen 2 is a small-form-factor (SFF) case. Its low-profile PCIe x16 slot (under 155mm long and under 68mm tall) cannot fit a standard full-height GPU with 12GB or more of VRAM. Even a low-profile RTX 3060 12GB is about 174mm long, so it is too long for that slot. See the [M75s hardware limits](../home-server/).
+- **The M75s cannot fit the GPU.** The ThinkCentre M75s Gen 2 is a small-form-factor (SFF) case. Its low-profile PCIe x16 slot (under 155mm long and under 68mm tall) cannot fit a standard full-height GPU with 12GB or more of VRAM. Even a low-profile RTX 3060 12GB is about 174mm long, so it is too long for that slot. See the [M75s hardware limits](../home-server/).
 - **Keep heavy workloads off the main server.** Large local models and computer-use VMs use a lot of RAM, disk, and CPU/GPU time. Keeping them on a separate machine avoids crowding the media, photo, and network services planned for the M75s.
 - **The Pi 5 is too small.** The [Pi 5](../local-ai/) is an 8GB small-model box and is not a candidate for this.
 

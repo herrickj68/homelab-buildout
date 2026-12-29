@@ -6,7 +6,7 @@ A home-lab IOS config for a used 24-port Catalyst 3750G (for example WS-C3750G-2
 
 ## Should you use a 3750G?
 
-It will work as a learning and segmentation switch in a basement or closet lab. It will not work as a "home server" — it is a switch. It would sit in front of the [planned M75s](../../home-server/) and the [Pi](../../pi-offline-box/) and carry VLANs between them and a VLAN-aware router.
+It will work as a learning and segmentation switch in a basement or closet lab. It will not work as a "home server" — it is a switch. It would sit in front of the [M75s](../../home-server/) and the [Pi](../../pi-offline-box/) and carry VLANs between them and a VLAN-aware router.
 
 Caveats, recorded when this config was written:
 
@@ -16,7 +16,7 @@ Caveats, recorded when this config was written:
 - Used units are inexpensive, and the IOS CLI is worth learning.
 - If you only want quiet, low-power switching, a modern managed 8-port switch (TP-Link, Netgear, and similar) often costs about the same and draws under 10 W.
 
-The uplink (Gi1/0/1) must go to a router or firewall that understands 802.1Q VLAN tags. OPNsense on the planned M75s is one option that was discussed. If the current router cannot trunk VLANs, either put everything in one VLAN for now or replace the router before you rely on this config.
+The uplink (Gi1/0/1) must go to a router or firewall that understands 802.1Q VLAN tags. OPNsense on the M75s is one option that was discussed. If the current router cannot trunk VLANs, either put everything in one VLAN for now or replace the router before you rely on this config.
 
 ## VLAN plan
 
@@ -25,7 +25,7 @@ All prefixes are private RFC1918 **examples**. Do not publish a real public IP h
 | VLAN | Name | Prefix | Ports | Purpose |
 | --- | --- | --- | --- | --- |
 | 10 | MGMT | 10.10.10.0/24 | Gi1/0/23 | Switch management, admin laptop. Switch SVI: 10.10.10.2, gateway 10.10.10.1 |
-| 20 | SERVERS | 10.10.20.0/24 | Gi1/0/2–8 | Pi 5, planned M75s, NAS |
+| 20 | SERVERS | 10.10.20.0/24 | Gi1/0/2–8 | Pi 5, M75s (running; VLAN placement planned), NAS |
 | 30 | HOME | 10.10.30.0/24 | Gi1/0/9–16 | PCs, phones, Wi-Fi access point |
 | 40 | IOT | 10.10.40.0/24 | Gi1/0/17–22 | Cameras, smart plugs, planned Meshtastic gateways |
 | 999 | PARKING | — | unused ports, trunk native | Shutdown / unused |

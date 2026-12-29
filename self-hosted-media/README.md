@@ -42,7 +42,7 @@ Already in use on this Pi:
 
 Once the [Cisco 3750G plan](../network/cisco-3750g/) is in place, this stack belongs on **VLAN 20 (SERVERS)** with the Pi, not on the IoT VLAN, and it should stay off the public internet. Until then, keep it on the private LAN only.
 
-The [planned ThinkCentre M75s Gen 2](../home-server/) is the better long-term host if this stack outgrows the Pi (RAM, transcoding, or disk). Jellyfin was already listed as a candidate role there. The Pi is a reasonable first experiment only if memory and storage are handled carefully.
+The [ThinkCentre M75s Gen 2](../home-server/) (running Proxmox VE 9.3-1, installed 28 December 2026; no VMs or containers yet) is the better long-term host if this stack outgrows the Pi (RAM, transcoding, or disk). Jellyfin was already listed as a candidate role there. The Pi is a reasonable first experiment only if memory and storage are handled carefully.
 
 This is an always-on, Ethernet-attached service. Do not run Jellyfin, Immich, or their databases from the [planned cyberdeck](../cyberdeck/) battery pack.
 
@@ -71,7 +71,7 @@ Practical options, none of them tested here yet:
 
 1. Stop or leave Ollama unused while the media stack is busy, and the reverse.
 2. Start with Jellyfin only; add Immich later. Immich can run with machine-learning features disabled on tight memory, at the cost of smarter search and recognition.
-3. Move Jellyfin and Immich to the planned M75s and leave the Pi as the offline library and small-model AI box.
+3. Move Jellyfin and Immich to the M75s and leave the Pi as the offline library and small-model AI box.
 
 Watch `docker stats`, `free -h`, and temperature (`vcgencmd measure_temp`) after the first bring-up rather than assuming 8GB is enough.
 
@@ -148,7 +148,7 @@ Replace `HOSTNAME` with this Pi's hostname when you set it up. Do not commit a l
 | Docker Engine + Compose | Not installed (as recorded here) |
 | Immich | Planned |
 | Jellyfin on the Pi | Planned |
-| Jellyfin on the planned M75s | Still a candidate; see [home-server/](../home-server/) |
+| Jellyfin on the M75s | Planned; not installed. The Proxmox host is running; see [home-server/](../home-server/) |
 | Samba | Planned |
 | Tailscale | Planned |
 | Kernel page-size change | Not done; only if a container requires it |

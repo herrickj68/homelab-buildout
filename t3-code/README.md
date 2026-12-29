@@ -1,6 +1,6 @@
 # Remote coding-agent UI — T3 Code + Tailscale (planned)
 
-[T3 Code](https://t3.codes) is an open-source app for running and controlling coding agents (Claude Code, Codex, and others) on one machine from a desktop app, a web app, or a phone. The plan is to run it headless on the planned [ThinkCentre M75s](../home-server/) and reach it over Tailscale, so coding-agent threads can be started, watched, and approved from a laptop or phone without exposing anything to the public internet.
+[T3 Code](https://t3.codes) is an open-source app for running and controlling coding agents (Claude Code, Codex, and others) on one machine from a desktop app, a web app, or a phone. The plan is to run it headless on the [ThinkCentre M75s](../home-server/) (running Proxmox VE) and reach it over Tailscale, so coding-agent threads can be started, watched, and approved from a laptop or phone without exposing anything to the public internet.
 
 **Status (12 December 2026, America/New_York):** **planned**. Nothing in this section has been installed or tested. This page is a plan, not a completed build.
 
@@ -22,11 +22,12 @@ The agents themselves run on the host and use **that machine's own agent logins*
 
 ## Where it would run
 
-The planned **M75s** is the natural host: always on, wired, and more comfortable for several agent threads and project checkouts than the 8GB Pi 5. Wait until the M75s Proxmox networking is sorted out (it was installed without Ethernet connected, so its management address still needs fixing). The Pi 5 is possible (ARM64 builds exist) but shares 8GB with IIAB and Ollama. The [Galaxy S20](../android-server/) is not a host; a phone is only a client.
+The **M75s** (running Proxmox VE 9.3-1, installed 28 December 2026; no VMs or containers yet) is the natural host: always on, wired, and more comfortable for several agent threads and project checkouts than the 8GB Pi 5. Its Proxmox networking is done: the earlier install had no Ethernet connected and the wrong IP address, so Proxmox was reinstalled with wired Ethernet connected, and the web UI is reachable on the LAN. The Pi 5 is possible (ARM64 builds exist) but shares 8GB with IIAB and Ollama. The [Galaxy S20](../android-server/) is not a host; a phone is only a client.
 
 ## Planned setup checklist
 
-- [ ] Finish Proxmox networking on the M75s and decide whether T3 Code runs in a VM, an LXC container, or a dedicated user account.
+- [x] Finish Proxmox networking on the M75s.
+- [ ] Decide whether T3 Code runs in a VM, an LXC container, or a dedicated user account.
 - [ ] Install the coding-agent CLIs to be used and sign in to each on the host, using your own accounts.
 - [ ] Install T3 Code on the host with the official installer from [t3.codes](https://t3.codes).
 - [ ] Install Tailscale on the host and on the phone/laptop, enable MagicDNS and HTTPS certificates on the tailnet.
@@ -55,7 +56,7 @@ The planned **M75s** is the natural host: always on, wired, and more comfortable
 | Item | Status |
 | --- | --- |
 | T3 Code and guide reviewed | Documented 12 December 2026 |
-| M75s Proxmox networking sorted | Pending |
+| M75s Proxmox networking sorted | Done (28 December 2026) |
 | Coding-agent CLIs installed and signed in on host | Planned |
 | T3 Code installed headless | Planned |
 | Tailscale HTTPS and pairing | Planned |

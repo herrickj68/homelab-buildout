@@ -1,22 +1,26 @@
-# Home server — ThinkCentre M75s Gen 2 (planned)
+# Home server — ThinkCentre M75s Gen 2 (running)
 
-A small office PC is the candidate host for the house's always-on services, sitting on **VLAN 20 (SERVERS)** in the [switch plan](../network/cisco-3750g/).
+A small office PC is the host for the house's always-on services, currently on the normal home LAN by wired Ethernet and planned for **VLAN 20 (SERVERS)** in the [switch plan](../network/cisco-3750g/).
 
 **Planning notes:** [m75s-plan.md](m75s-plan.md) adapts NetBird's "Stop Overthinking Your First Home Server" guide to this chassis: hardware, OS choice, phased services, remote access, and a first-boot checklist.
 
-**Status:** **planned / candidate**. This repo does not confirm that a unit has been purchased, imaged, or racked. Specs below are only what was written down for this build. Missing details (RAM, installed storage, exact sku) are left blank on purpose.
+**Status (28 December 2026, America/New_York):** **running (Proxmox VE 9.3-1, installed 28 December 2026; no VMs or containers yet)**. The earlier install had no Ethernet connected and the wrong IP address, so Proxmox was reinstalled with wired Ethernet connected. The web UI is reachable on the LAN at port 8006, and root login through Linux PAM works. The Proxmox and Ceph enterprise repos are disabled and the No-Subscription repo was added; a full `apt full-upgrade` completed, followed by a reboot. A DHCP reservation on the router is not yet confirmed.
 
-## Candidate hardware
+## Installed hardware
 
 | Item | Notes |
 | --- | --- |
 | Platform | Lenovo ThinkCentre M75s Gen 2 |
-| CPU | AMD Ryzen 5 PRO 5650G (integrated graphics) |
-| Role in the network | Server on VLAN 20; one discussion also floated **OPNsense** on this box as the VLAN-aware router/firewall that would trunk to the 3750G. That design is not built. |
+| CPU | AMD Ryzen 5 PRO 5650G (6 cores / 12 threads, integrated Radeon graphics) |
+| RAM | 16GB DDR4-3200 in one stick (4 DIMM slots total). RAM upgrade not purchased. |
+| Storage | 256GB Samsung NVMe (MZVLB256HAHQ) boot drive; both SATA bays empty |
+| Network | Realtek 1GbE, wired Ethernet connected |
+| Proxmox dashboard | Showed 12 CPU threads, about 15 GiB RAM, and ~209 GB storage |
+| Role in the network | Server on the normal home LAN; planned for VLAN 20; one discussion also floated **OPNsense** on this box as the VLAN-aware router/firewall that would trunk to the 3750G. That design is not built. |
 
 ### Known limits
 
-These limits were the reason this chassis was flagged as a candidate, not a perfect lab server:
+These limits were noted when this chassis was being considered; it is not a perfect lab server:
 
 - **Limited drive bays** — Lenovo's PSREF lists up to three internal drives: one M.2 NVMe SSD slot plus one 3.5" and one 2.5" SATA bay. That is enough for a boot SSD and a two-drive mirror, but not a large drive array. See [m75s-plan.md](m75s-plan.md).
 - **Proprietary PSU** — replacement and upgrades are not a standard ATX swap
@@ -24,13 +28,13 @@ These limits were the reason this chassis was flagged as a candidate, not a perf
 
 Do not assume a spare GPU or a stack of HDDs will drop into this chassis.
 
-## Planned software roles
+## Software roles
 
-None of these are confirmed running:
+Only the Proxmox VE host is running. No VMs or containers have been created yet, and all guest services remain planned:
 
 | Service | Intent | Status |
 | --- | --- | --- |
-| [Proxmox VE](https://www.proxmox.com/) | Hypervisor for the services below | Planned |
+| [Proxmox VE](https://www.proxmox.com/) | Hypervisor for the services below | **Running** — Proxmox VE 9.3-1, installed 28 December 2026 |
 | [OPNsense](https://opnsense.org/) | Optional router/firewall for the 802.1Q trunk to the 3750G | Planned / maybe |
 | [Home Assistant](https://www.home-assistant.io/) | Home automation | Planned |
 | [Nextcloud](https://nextcloud.com/) | File sync and private cloud | Planned |
@@ -42,8 +46,7 @@ The [Pi 5](../pi-offline-box/) stays the offline library and small-model AI box.
 
 ## Open questions
 
-- Buy this chassis, or a different small PC with more conventional storage and power?
 - Run OPNsense here, or keep routing on a separate appliance?
 - Where does a backup disk live, given the bay limit?
 
-Until those are decided, treat this page as a placeholder so the rest of the network plan has a named server endpoint.
+The host is running, but these questions remain open.

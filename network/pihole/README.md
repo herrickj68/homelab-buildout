@@ -15,7 +15,7 @@ The Short shows a Raspberry Pi Zero 2 W running Pi-hole, then Tailscale installe
 
 | Option | Pros | Cons |
 | --- | --- | --- |
-| **Proxmox LXC container on the planned [ThinkCentre M75s](../../home-server/)** (preferred) | Wired Ethernet, snapshots and backups, very little RAM and CPU; DNS filtering is already listed as a light-tier extra in the [M75s plan](../../home-server/m75s-plan.md) | Depends on the M75s and Proxmox being set up and on the network |
+| **Proxmox LXC container on the [ThinkCentre M75s](../../home-server/)** (preferred; host running Proxmox VE 9.3-1) | Wired Ethernet, snapshots and backups, very little RAM and CPU; DNS filtering is already listed as a light-tier extra in the [M75s plan](../../home-server/m75s-plan.md) | Proxmox host and LAN networking are done; the Pi-hole container itself has not been created |
 | Raspberry Pi 5 ([pi-offline-box](../../pi-offline-box/)) | Already running | 8GB is shared with IIAB and Ollama; the Pi is meant to be an offline box, and DNS filtering is an always-on network service |
 
 If the M75s is the only Pi-hole, DNS stops working for anything pointed at it whenever that machine is down or being rebooted. Keep the router's fallback behavior in mind, and consider a second Pi-hole later if that matters.

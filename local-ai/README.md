@@ -145,7 +145,7 @@ The KV cache grows with context length, so the cache type is only half the story
 
 **On the 8 GB Pi**, the RAM is shared with the OS, [Internet in a Box](../pi-offline-box/), and possibly the [planned Jellyfin/Immich stack](../self-hosted-media/). `q8_0` plus a 2K–4K context is the sensible starting point.
 
-**On the [planned M75s](../home-server/)**, there is more headroom (four DIMM slots), but the same settings still leave more RAM for VMs, containers, and photo/media services if a model runs there.
+**On the [M75s (running Proxmox VE)](../home-server/)**, there is more headroom (four DIMM slots), but the same settings still leave more RAM for VMs, containers, and photo/media services if a model runs there.
 
 ## Considered, not applicable: MiniMax MFlashKV
 

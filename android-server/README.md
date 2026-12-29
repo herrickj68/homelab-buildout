@@ -87,7 +87,7 @@ Homedroid can show a USB OTG drive or microSD card in its Files page and let mod
 
 ## Role split with the M75s and the Pi 5
 
-The planned [ThinkCentre M75s Proxmox server](../home-server/) is the main home for Immich and Jellyfin, with wired Ethernet and more RAM and disk. The [Raspberry Pi 5](../pi-offline-box/) stays the offline library (Internet in a Box) and small-model AI box. The S20 fits best as a low-power Home Assistant box, or as a test and spare server for trying Homedroid; if Immich is ever run on both, the phone could hold an extra copy of the photo library.
+The [ThinkCentre M75s Proxmox server](../home-server/) (running Proxmox VE) is the planned main home for Immich and Jellyfin, with wired Ethernet and more RAM and disk. The [Raspberry Pi 5](../pi-offline-box/) stays the offline library (Internet in a Box) and small-model AI box. The S20 fits best as a low-power Home Assistant box, or as a test and spare server for trying Homedroid; if Immich is ever run on both, the phone could hold an extra copy of the photo library.
 
 ## Status checklist
 

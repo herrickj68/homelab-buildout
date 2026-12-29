@@ -1,10 +1,10 @@
 # Homelab buildout
 
-Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a planned ThinkCentre home server, a planned portable cyberdeck, a planned Android phone server, planned Pi-hole ad blocking, a planned T3 Code remote coding-agent UI, and a planned separate local AI agent box.
+Documentation for a New Hampshire home lab: an offline Raspberry Pi 5 knowledge box with local AI, a planned self-hosted media and photo stack, a planned Meshtastic mesh, a Cisco Catalyst 3750G switching plan, a running ThinkCentre Proxmox home server, a planned portable cyberdeck, a planned Android phone server, planned Pi-hole ad blocking, a planned T3 Code remote coding-agent UI, and a planned separate local AI agent box.
 
 This repository is a public record of what has actually been set up, plus the plans still waiting on hardware. **Nothing in these files is a live config dump.** Passwords, Wi-Fi names, public IPs, and home addresses are left out on purpose. Where a value has to be filled in, the placeholder is `CHANGE_ME`.
 
-Status dates below are in America/New_York. Last reviewed: 7 December 2026.
+Status dates below are in America/New_York. Last reviewed: 7 December 2026. M75s status updated: 28 December 2026.
 
 ## Status at a glance
 
@@ -15,7 +15,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 | Ollama on the Pi | **Installed** | Version 0.40.19. A `llama3.2:3b` pull was started; completion and speed were not recorded. |
 | Open WebUI / LAN API | **Planned** | Not installed yet. |
 | Cisco Catalyst 3750G | **Planned / candidate** | Starter IOS config is in this repo. It has not been loaded onto a switch, and purchase is not confirmed. |
-| ThinkCentre M75s Gen 2 home server | **Planned / candidate** | Not confirmed purchased or installed. |
+| ThinkCentre M75s Gen 2 home server | **Running (Proxmox VE 9.3-1, installed 28 December 2026; no VMs or containers yet)** | Reinstalled with wired Ethernet connected; LAN web UI (port 8006) reachable. Updated from the No-Subscription repo and rebooted. All guest services are still planned. |
 | Meshtastic mesh | **Planned** | A T1000-E purchase was decided on 29 November 2026; receipt and setup are not confirmed. |
 | Portable cyberdeck | **Planned** | Case, screen, battery, GPS, and SDR have not been purchased (plan dated 19 November 2026). |
 | Self-hosted media (Jellyfin + Immich) | **Planned** | Adapted from Tucker's August 2026 Pi 5 guide. Needs a dedicated data disk. Not installed. RAM will be tight next to Ollama and IIAB. |
@@ -33,12 +33,13 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 - Official Raspberry Pi 27W USB-C power supply (required; a phone charger can keep the HAT from coming up)
 - microSD card used for first boot, then kept as a rescue/backup copy of the OS
 - Ollama 0.40.19, installed with the official `install.sh`
+- Lenovo ThinkCentre M75s Gen 2 (Ryzen 5 PRO 5650G) running Proxmox VE 9.3-1
 
 ### Planned or unconfirmed
 
 - Official Raspberry Pi Active Cooler and a HighPi Pro 5S case were in the original kit plan; installation is not separately confirmed here
 - Cisco Catalyst 3750G (for example WS-C3750G-24TS), end-of-life, loud, roughly 70–100 W
-- Lenovo ThinkCentre M75s Gen 2 (Ryzen 5 PRO 5650G) as a Proxmox host
+- RAM upgrade for the Lenovo ThinkCentre M75s Gen 2. Not purchased.
 - Seeed SenseCAP T1000-E and/or a RAK WisBlock Meshtastic starter kit, US 915 MHz
 - Cyberdeck parts (hard case, 10.1 inch screen, LiFePO4 pack, RTL-SDR, USB GPS) — see [cyberdeck/](cyberdeck/)
 - A dedicated USB SSD or HDD for Jellyfin and Immich libraries (the source video used a 1TB Samsung T7 as an example). Not purchased. Do not use the boot NVMe for this.
@@ -48,7 +49,7 @@ Status dates below are in America/New_York. Last reviewed: 7 December 2026.
 
 ## Network diagram
 
-The VLAN layout is the **planned** design in the 3750G starter config. The Pi is already running; the switch, M75s, and inter-VLAN router are not confirmed in place. Addresses are private RFC1918 examples only.
+The VLAN layout is the **planned** design in the 3750G starter config. The Pi and the M75s are already running; the switch and inter-VLAN router are not confirmed in place. Addresses are private RFC1918 examples only.
 
 ```mermaid
 flowchart TB
@@ -57,12 +58,12 @@ flowchart TB
 
   SW -->|"VLAN 10 MGMT<br/>10.10.10.0/24"| MGMT[Admin laptop]
   SW -->|"VLAN 20 SERVERS<br/>10.10.20.0/24"| PI["Raspberry Pi 5<br/>IIAB + Ollama — in use<br/>Jellyfin + Immich — planned"]
-  SW -->|"VLAN 20 SERVERS"| M75["ThinkCentre M75s Gen 2<br/>planned"]
+  SW -->|"VLAN 20 SERVERS"| M75["ThinkCentre M75s Gen 2<br/>Proxmox VE 9.3-1 — running<br/>VMs + containers — none yet"]
   SW -->|"VLAN 30 HOME<br/>10.10.30.0/24"| HOME["PCs, phones, access point"]
   SW -->|"VLAN 40 IOT<br/>10.10.40.0/24"| IOT["Smart-home devices<br/>Meshtastic gateways — planned"]
 ```
 
-Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit on a normal home LAN. Do not expose Ollama, IIAB, or switch SSH to the public internet.
+Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit on a normal home LAN. The M75s is currently connected by wired Ethernet to the normal home LAN. Do not expose Ollama, IIAB, or switch SSH to the public internet.
 
 ## Sections
 
@@ -72,7 +73,7 @@ Until the 3750G and a VLAN-aware router are actually installed, the Pi can sit o
 - [meshtastic/](meshtastic/) — Off-grid LoRa mesh plan (SenseCAP T1000-E, RAK kits, US 915 MHz)
 - [network/cisco-3750g/](network/cisco-3750g/) — Starter switch config, VLAN plan, and how to load it
 - [network/pihole/](network/pihole/) — Planned Pi-hole DNS ad blocking for the LAN, plus Tailscale for ad blocking away from home, from Enrique Neyra's Short
-- [home-server/](home-server/) — Planned ThinkCentre M75s Gen 2 roles and hardware limits
+- [home-server/](home-server/) — ThinkCentre M75s Gen 2 (running Proxmox VE): planned service roles and hardware limits
   - [home-server/m75s-plan.md](home-server/m75s-plan.md) — Planning notes adapted from NetBird's first-home-server guide: OS choice, phased services, remote access, first-boot checklist
 - [cyberdeck/](cyberdeck/) — Planned rugged-case deck around the same Pi 5
 - [android-server/](android-server/) — Planned Galaxy S20 phone server with Homedroid, from a frames.explains Instagram reel
